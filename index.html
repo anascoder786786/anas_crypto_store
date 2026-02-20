@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anas Crypto Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+}
+.container{
+  max-width:400px;
+  margin:60px auto;
+  padding:25px;
+  border-radius:15px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(255,215,0,0.3);
+}
+h1{text-align:center;color:#FFD700;margin-bottom:20px;}
+input,select{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:8px;
+  border:none;
+}
+button{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.gold{background:#FFD700;color:black;}
+.green{background:#28a745;}
+.red{background:#dc3545;}
+.linkBtn{
+  background:none;
+  color:#FFD700;
+  border:none;
+  margin-top:10px;
+  cursor:pointer;
+}
+.hidden{display:none;}
+.side{
+  position:fixed;
+  left:0;
+  top:0;
+  width:200px;
+  height:100%;
+  background:#000;
+  padding-top:20px;
+}
+.side button{
+  width:90%;
+  margin:8px auto;
+  display:block;
+}
+.main{
+  margin-left:220px;
+  padding:20px;
+}
+.balanceBox{
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 0 10px rgba(255,215,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="container">
+<h1>Welcome to Anas Crypto Store</h1>
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPass" placeholder="Password">
+<button class="gold" onclick="login()">Login</button>
+<button class="linkBtn" onclick="showSignup()">Create Account</button>
+<button class="linkBtn" onclick="showForgot()">Forgot Password?</button>
+<p id="loginMsg"></p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupPage" class="container hidden">
+<h1>Anas Crypto Store</h1>
+<h2>Signup</h2>
+<input type="email" id="signupEmail" placeholder="Email">
+<input type="password" id="signupPass" placeholder="Password">
+<button class="gold" onclick="signup()">Signup</button>
+<button class="linkBtn" onclick="showLogin()">Back</button>
+<p id="signupMsg"></p>
+</div>
+
+<!-- FORGOT -->
+<div id="forgotPage" class="container hidden">
+<h1>Anas Crypto Store</h1>
+<h2>Reset Password</h2>
+<input type="email" id="forgotEmail" placeholder="Email">
+<input type="password" id="newPass" placeholder="New Password">
+<button class="gold" onclick="resetPassword()">Reset</button>
+<button class="linkBtn" onclick="showLogin()">Back</button>
+<p id="forgotMsg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+<div class="side">
+<button onclick="showDash()">Dashboard</button>
+<button onclick="showDeposit()">Deposit</button>
+<button onclick="customerService()">Customer Service</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+<h1>Welcome to Anas Crypto Store</h1>
+
+<div id="dashContent">
+<div class="balanceBox">
+<h3>Balance: <span id="balance">0</span></h3>
+<h3>Total Spent: <span id="spent">0</span></h3>
+</div>
+
+<select id="coin">
+<option>USDT</option>
+<option>TRX</option>
+<option>DOGE</option>
+<option>ETH</option>
+<option>BTC</option>
+</select>
+
+<input type="number" id="amount" placeholder="Enter Amount">
+<input type="text" id="wallet" placeholder="Enter Wallet Address">
+
+<button class="green" onclick="buy()">Buy</button>
+<button class="red" onclick="sell()">Sell</button>
+<p id="tradeMsg"></p>
+</div>
+
+<!-- DEPOSIT -->
+<div id="depositPage" class="hidden">
+<h2>Deposit</h2>
+
+<select id="method" onchange="methodChange()">
+<option value="">Select Method</option>
+<option value="crypto">Crypto</option>
+<option value="jazz">JazzCash</option>
+<option value="easy">Easypaisa</option>
+<option value="bank">Bank Transfer</option>
+</select>
+
+<!-- CRYPTO -->
+<div id="cryptoBox" class="hidden">
+<select id="coinSelect" onchange="showAddress()">
+<option value="">Select Coin</option>
+<option value="usdt">🟢 USDT</option>
+<option value="trx">🔴 TRX</option>
+<option value="doge">🟡 DOGE</option>
+<option value="eth">🟣 ETH</option>
+<option value="btc">🟠 BTC</option>
+</select>
+<div id="coinAddressBox" style="margin-top:10px;"></div>
+<input type="file">
+<button class="gold" onclick="alert('Deposit Submitted')">Submit</button>
+</div>
+
+<!-- JAZZCASH -->
+<div id="jazzBox" class="hidden">
+<p><b>JazzCash:</b> 03246212898</p>
+<p><b>Name:</b> Zahida Parveen</p>
+<input type="file">
+<button class="gold" onclick="alert('Deposit Submitted')">Submit</button>
+</div>
+
+<!-- EASYPAISA UPDATED -->
+<div id="easyBox" class="hidden">
+<p><b>Easypaisa:</b> 03453937193</p>
+<p><b>Account Title:</b> Jahangir Ahmad Waqas</p>
+<input type="file">
+<button class="gold" onclick="alert('Deposit Submitted')">Submit</button>
+</div>
+
+<!-- BANK NOW SAME AS JAZZ -->
+<div id="bankBox" class="hidden">
+<p><b>JazzCash:</b> 03246212898</p>
+<p><b>Name:</b> Zahida Parveen</p>
+<input type="file">
+<button class="gold" onclick="alert('Deposit Submitted')">Submit</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+let users=JSON.parse(localStorage.getItem("users"))||[];
+let currentUser=null;
+
+function showSignup(){loginPage.classList.add("hidden");signupPage.classList.remove("hidden");}
+function showLogin(){signupPage.classList.add("hidden");forgotPage.classList.add("hidden");loginPage.classList.remove("hidden");}
+function showForgot(){loginPage.classList.add("hidden");forgotPage.classList.remove("hidden");}
+
+function signup(){
+let email=signupEmail.value;
+let pass=signupPass.value;
+if(users.find(u=>u.email===email)){signupMsg.innerText="Account exists";return;}
+users.push({email,password:pass,balance:0,spent:0});
+localStorage.setItem("users",JSON.stringify(users));
+signupMsg.innerText="Signup successful";
+}
+
+function login(){
+let email=loginEmail.value;
+let pass=loginPass.value;
+let user=users.find(u=>u.email===email&&u.password===pass);
+if(!user){loginMsg.innerText="Invalid Login";return;}
+currentUser=user;
+loginPage.classList.add("hidden");
+dashboard.classList.remove("hidden");
+updateUI();
+}
+
+function resetPassword(){
+let email=forgotEmail.value;
+let newPassword=newPass.value;
+let user=users.find(u=>u.email===email);
+if(!user){forgotMsg.innerText="Email not found";return;}
+user.password=newPassword;
+localStorage.setItem("users",JSON.stringify(users));
+forgotMsg.innerText="Password Updated";
+}
+
+function logout(){currentUser=null;dashboard.classList.add("hidden");loginPage.classList.remove("hidden");}
+function updateUI(){balance.innerText=currentUser.balance;spent.innerText=currentUser.spent;}
+
+function buy(){
+let amt=parseFloat(amount.value);
+if(currentUser.balance>=amt){
+currentUser.balance-=amt;
+currentUser.spent+=amt;
+localStorage.setItem("users",JSON.stringify(users));
+tradeMsg.innerText="Buy Successful";
+updateUI();
+}else{tradeMsg.innerText="Insufficient Balance";}
+}
+
+function sell(){
+let amt=parseFloat(amount.value);
+currentUser.balance+=amt;
+localStorage.setItem("users",JSON.stringify(users));
+tradeMsg.innerText="Sell Submitted";
+updateUI();
+}
+
+function showDeposit(){dashContent.classList.add("hidden");depositPage.classList.remove("hidden");}
+function showDash(){depositPage.classList.add("hidden");dashContent.classList.remove("hidden");}
+
+function methodChange(){
+cryptoBox.classList.add("hidden");
+jazzBox.classList.add("hidden");
+easyBox.classList.add("hidden");
+bankBox.classList.add("hidden");
+if(method.value==="crypto")cryptoBox.classList.remove("hidden");
+if(method.value==="jazz")jazzBox.classList.remove("hidden");
+if(method.value==="easy")easyBox.classList.remove("hidden");
+if(method.value==="bank")bankBox.classList.remove("hidden");
+}
+
+function showAddress(){
+let box=document.getElementById("coinAddressBox");
+let coin=document.getElementById("coinSelect").value;
+if(coin==="usdt")box.innerHTML="🟢 USDT Address:<br>TYXJmEGwW6te7s5x7GvbKS2qgcpafotSfy";
+if(coin==="trx")box.innerHTML="🔴 TRX Address:<br>TYXJmEGwW6te7s5x7GvbKS2qgcpafotSfy";
+if(coin==="doge")box.innerHTML="🟡 DOGE Address:<br>DQ4oda3GMFrANJBxLrHjbMYb2GLch4xeNE";
+if(coin==="eth")box.innerHTML="🟣 ETH Address:<br>0xb79ddd2dc8ffd36239b60f29082383823edfde33";
+if(coin==="btc")box.innerHTML="🟠 BTC Address:<br>0xb79ddd2dc8ffd36239b60f29082383823edfde33";
+}
+
+function customerService(){window.open("https://wa.me/923246212898","_blank");}
+</script>
+
+</body>
+</html>
